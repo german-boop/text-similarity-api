@@ -1,28 +1,51 @@
-
 # Text Similarity API
 
-A simple FastAPI project to store texts and check similarity. If a new text is 98% similar to an existing one, the API returns the matched text.
+**نسخه:** 1.0.0  
+**توضیح:** متن‌ها را ذخیره می‌کند و اگر مشابهت آن‌ها >= 98٪ باشد، متن را برمی‌گرداند. ساخته شده با FastAPI و SQLite.
 
----
+## ویژگی‌ها
 
-## Installation
+- ذخیره متن‌ها در دیتابیس SQLite
+- بررسی مشابهت متن‌ها (>= 98٪)
+- مستندات API تعاملی با Swagger UI
 
-1. Clone the repository:
+## نصب
 
+1. کلون کردن پروژه:
 ```bash
-git clone https://github.com/YourUsername/YourRepo.git
-cd YourRepo
+git clone https://github.com/username/repo.git
+cd repo
+```
 
-
----
-
-### How to use it
-
-1. Save this content in a file named `README.md` in your project folder.  
-2. Add and commit to GitHub:
-
+2. نصب وابستگی‌ها:
 ```bash
-git add README.md
-git commit -m "Add complete README"
-git push
+pip install -r requirements.txt
+```
 
+## استفاده
+
+1. اجرای سرور FastAPI:
+```bash
+uvicorn main:app --reload
+```
+
+2. باز کردن Swagger UI در مرورگر:
+```
+http://127.0.0.1:8000/docs
+```
+
+3. استفاده از endpoint `/store` برای ذخیره متن جدید.  
+4. استفاده از endpoint `/check` برای پیدا کردن متن مشابه (>= 98٪).
+
+## دیتابیس
+
+- فایل دیتابیس SQLite: `texts.db`  
+- همه متن‌ها در این فایل ذخیره می‌شوند تا بعد از خاموش شدن سرور باقی بمانند.
+
+## تنظیمات
+
+- مقدار threshold مشابهت در حال حاضر ۹۸٪ است ولی می‌توان آن را در `main.py` تغییر داد.
+
+## نکات
+
+- فایل `.gitignore` شامل فایل‌های IDE، فایل‌های کامپایل شده پایتون و دیتابیس (`texts.db`) است تا روی GitHub قرار نگیرند.
